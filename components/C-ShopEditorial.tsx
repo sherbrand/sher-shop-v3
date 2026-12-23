@@ -110,8 +110,10 @@ export function ShopEditorial({
           className={[
             "relative overflow-hidden bg-[var(--surface-raised)]",
             ratio ? "" : STEP_CROP,
-            // Two-up, a bleeding band gives the media a row to fill; stacked it keeps its crop.
-            fullBleed && !ratio ? "@min-[768px]:aspect-auto @min-[768px]:min-h-full" : "",
+            /* Two-up, a bleeding band gives the media a row to fill; stacked it keeps its crop.
+               w-full holds the media to its half: without it, the 5:4 crop turns a tall
+               row into extra width. */
+            fullBleed && !ratio ? "w-full @min-[768px]:aspect-auto @min-[768px]:min-h-full" : "",
             mediaOrder,
           ].join(" ")}
           style={ratio ? ({ aspectRatio: ratio } as CSSProperties) : undefined}
