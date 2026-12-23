@@ -1,11 +1,10 @@
-> **This document defines version v3 of the product. Earlier versions hold what came before; the Active Items list shows everything in effect now. Page outline and structure live in the Planning TSV; styling lives in the design system file; brand voice lives in the brand doc. Do not add features, screens, or data the plan doesn't call for.**
+> **This is the living build spec. The Active Items list shows everything in effect now. Screens, components, and page outlines live in the SCREENS tab of the Living Memory; build steps and changes live in its DEV tab; styling lives in the design system file; brand voice lives in the brand doc.**
 
 ---
 
 # SHER — SherShop Requirements Document
 
 **Platform:** Next.js 15 (App Router), TypeScript in strict mode, Tailwind CSS v4, Shopify headless (Storefront API, hosted checkout, hosted customer accounts), deployed on Vercel.
-**Version:** v3
 
 ## 1. Main Goals
 1. Launch a store people can shop: browse the range, open a product, pick a size, add to cart, and pay through Shopify.
@@ -75,7 +74,7 @@
 - **If something goes wrong:** If a field is missing, skip that field and still render the page.
 
 ### F-010 — Product Media Gallery
-- **What it does:** Shows the product's shots, the video first, then the images in the order Shopify gives them. On mobile the shots run as a full-bleed swipe carousel, one per view, with a thumbnail strip below it. The video's thumbnail carries a play icon, and picking any thumbnail moves the carousel to that shot. On tablet and desktop there is no strip: the shots stack in one column on tablet and two on desktop, and the customer scrolls the page to see them. The video cell shows a still from the clip straight away. The file waits until the browser goes idle, then plays muted, looped, and inline.
+- **What it does:** Shows the product's shots, the video first, then the images in the order Shopify gives them. The shots run as a swipe carousel, one per view, with a thumbnail strip below it on mobile and tablet, and beside it on desktop. The video's thumbnail carries a play icon, and picking any thumbnail moves the carousel to that shot. The video cell shows a still from the clip straight away. The file waits until the browser goes idle, then plays muted, looped, and inline.
 - **When it appears:** At the top of the Product Detail page (S-006).
 - **If something goes wrong:** If the video fails to load, its cell keeps showing the still.
 
@@ -104,254 +103,7 @@
 | D-005 | Product Data | `/data/d-005_product-data.tsv` | Per-product data that is not in Shopify. One row per product, keyed by slug. Columns: which media the grid card shows (`thumb`), which it moves to on hover (`hover`), and the inch measurements as one column per size (`bust_S`, `bust_M`, …). `thumb` and `hover` are positions in the product's media, counted from 1 the way the Shopify admin counts them, with the video counted. A blank `hover` takes the first media that is not the card's own. A measurement can be a single number, a range like `30-31`, `FS` for free size, or two numbers like `9 / 14` where a set has a separate top and bottom length. A product fills only the measurements it uses and leaves the rest blank. Centimeters are worked out from the inch values. |
 | D-006 | Slot Values | `/data/d-006_slot-values.tsv` | Every value the site needs that is not an image and does not come from Shopify. One row per value. Columns: `page`, `slot`, `value`. `slot` is the key and the only column the code reads; `page` is the screen or surface the value appears on, like `/shop` or `Footer`, and is a label for filtering. |
 
-## 5. Screens
-
-### S-001 — Home
-- **Outline:** Refer to /docs/content/s-001_home.md
-- **Feature:** F-008 Slot Content, F-012 Featured Products
-- **Behavior:**
-  - The hero carousel moves a page at a time. Banners come in pairs, so a page is two
-    banners on desktop and one on mobile.
-  - A swipe is the browser's own scrolling, so one swipe moves one page however hard it
-    is thrown. Swiping up or down scrolls the page as usual.
-  - Moving past either end crossfades to the other end instead of running back through
-    the pages between. Autoplay stops while a finger is down, while a scroll is still
-    moving, and while the tab is hidden.
-- **Assets:**
-  - S-001.3 → D-004 Media Slots
-  - S-001.4 → D-001 Product
-- **Components:**
-  - S-001.1 → C-HeroCarousel [indicator=bars, fillScreen]
-  - S-001.2 → C-HeroTitle [headingLevel=1, measure=none]
-  - S-001.3 → C-CategoryGrid
-  - S-001.4 → C-ProductCarousel [peek=1.5/2.5/3.5, cta]
-
-### S-002 — All Products
-- **Outline:** Refer to /docs/content/s-002_all-products.md
-- **Feature:** F-001 Product Grid, F-003 Grid View Toggle, F-008 Slot Content, F-009 Structured Data, F-013 Breadcrumb Trail
-- **Behavior:**
-  - The button pills link to the four category pages. They do not filter this grid.
-- **Assets:** D-004 Media Slots
-- **Components:**
-  - S-002.1 → C-ShopTitle
-  - S-002.2 → C-ProductGrid [columns=1/1/2, pageSize=12, endMark=mark]
-  - S-002.3 → C-ShopEditorial [fullBleed, mobileFirst=media, mobileAlign=right]
-  - S-002.4 → C-ShopEditorial [fullBleed, mirror, mobileFirst=media, mobileAlign=left]
-  - S-002.5 → C-ShopEditorial [fullBleed, mobileFirst=media, mobileAlign=right]
-  - S-002.6 → C-ShopEditorial [fullBleed, mirror, mobileFirst=media, mobileAlign=left]
-
-### S-003 — Corset Tops
-- **Outline:** Refer to /docs/content/s-003_corset-tops.md
-- **Feature:** F-001 Product Grid, F-002 Attribute Filter, F-003 Grid View Toggle, F-008 Slot Content, F-009 Structured Data, F-013 Breadcrumb Trail
-- **Behavior:**
-  - The filter narrows the grid in place by closure type.
-  - The FAQ accordion keeps one item open at a time.
-- **Assets:** D-004 Media Slots
-- **Components:**
-  - S-003.1 → C-ShopTitle
-  - S-003.2 → C-ProductGrid [columns=1/1/2, pageSize=12, endMark=mark, endSlot]
-  - S-003.3 → C-ShopEditorial [fullBleed, mobileFirst=media, mobileAlign=right]
-  - S-003.4 → C-ShopEditorial [fullBleed, mirror, mobileFirst=media, mobileAlign=left]
-  - S-003.5 → C-ShopEditorial [fullBleed, mobileFirst=media, mobileAlign=right]
-  - S-003.6 → C-ShopFaq
-
-### S-004 — Matching Sets
-- **Outline:** Refer to /docs/content/s-004_matching-sets.md
-- **Feature:** F-001 Product Grid, F-002 Attribute Filter, F-003 Grid View Toggle, F-008 Slot Content, F-009 Structured Data, F-013 Breadcrumb Trail
-- **Behavior:**
-  - The filter narrows the grid in place by set type.
-  - The FAQ accordion keeps one item open at a time.
-- **Assets:** D-004 Media Slots
-- **Components:**
-  - S-004.1 → C-ShopTitle
-  - S-004.2 → C-ProductGrid [columns=1/1/2, pageSize=12, endMark=mark, endSlot]
-  - S-004.3 → C-ShopEditorial [fullBleed, mobileFirst=media, mobileAlign=right]
-  - S-004.4 → C-ShopEditorial [fullBleed, mirror, mobileFirst=media, mobileAlign=left]
-  - S-004.5 → C-ShopEditorial [fullBleed, mobileFirst=media, mobileAlign=right]
-  - S-004.6 → C-ShopFaq
-
-### S-005 — Cocktail Dresses
-- **Outline:** Refer to /docs/content/s-005_cocktail-dresses.md
-- **Feature:** F-001 Product Grid, F-002 Attribute Filter, F-003 Grid View Toggle, F-008 Slot Content, F-009 Structured Data, F-013 Breadcrumb Trail
-- **Behavior:**
-  - The filter narrows the grid in place by length.
-  - The FAQ accordion keeps one item open at a time.
-- **Assets:** D-004 Media Slots
-- **Components:**
-  - S-005.1 → C-ShopTitle
-  - S-005.2 → C-ProductGrid [columns=1/1/2, pageSize=12, endMark=mark, endSlot]
-  - S-005.3 → C-ShopEditorial [fullBleed, mobileFirst=media, mobileAlign=right]
-  - S-005.4 → C-ShopEditorial [fullBleed, mirror, mobileFirst=media, mobileAlign=left]
-  - S-005.5 → C-ShopEditorial [fullBleed, mobileFirst=media, mobileAlign=right]
-  - S-005.6 → C-ShopFaq
-
-### S-012 — Beachwear
-- **Outline:** Refer to /docs/content/s-012_beachwear.md
-- **Feature:** F-001 Product Grid, F-002 Attribute Filter, F-003 Grid View Toggle, F-008 Slot Content, F-009 Structured Data, F-013 Breadcrumb Trail
-- **Behavior:**
-  - The filter narrows the grid in place by swim type.
-  - The FAQ accordion keeps one item open at a time.
-- **Assets:** D-004 Media Slots
-- **Components:**
-  - S-012.1 → C-ShopTitle
-  - S-012.2 → C-ProductGrid [columns=1/1/2, pageSize=12, endMark=mark, endSlot]
-  - S-012.3 → C-ShopEditorial [fullBleed, mobileFirst=media, mobileAlign=right]
-  - S-012.4 → C-ShopEditorial [fullBleed, mirror, mobileFirst=media, mobileAlign=left]
-  - S-012.5 → C-ShopEditorial [fullBleed, mobileFirst=media, mobileAlign=right]
-  - S-012.6 → C-ShopFaq
-
-### S-006 — Product Detail
-- **Outline:** Refer to /docs/content/s-006_product-detail.md
-- **Feature:** F-001 Product Grid, F-004 Add to Cart, F-006 Checkout, F-007 Size Chart, F-009 Structured Data, F-010 Product Media Gallery, F-011 Size and Stock, F-013 Breadcrumb Trail
-- **Behavior:**
-  - Add to Cart opens C-Cart. Buy Now goes straight to Shopify checkout.
-  - The details link opens C-Details. The sizing link opens C-Sizing. The shipping link opens C-Shipping.
-  - "You May Also Like" shows 4 random products from anywhere in the store, not just this product's category.
-- **Assets:**
-  - None
-- **Components:**
-  - S-006.1 → C-ProductPanel [layout=stacked, indicator=thumbs, showQuantity=false, transition=slide, gallery=carousel, addToCartVariant=secondary]
-  - S-006.2 → C-ProductCarousel [peek=1.5/2.5/4]
-
-### S-007 — About Us
-- **Outline:** Refer to /docs/content/s-007_about-us.md
-- **Feature:** F-008 Slot Content, F-013 Breadcrumb Trail
-- **Behavior:**
-  - None
-- **Assets:** D-004 Media Slots
-- **Components:**
-  - S-007.1 → C-HeroTitle [headingLevel=1, measure=72ch]
-  - S-007.2 → C-EditorialSplit
-  - S-007.3 → C-EditorialSplit [mirror]
-
-### S-008 — Contact
-- **Outline:** Refer to /docs/content/s-008_contact.md
-- **Feature:** F-008 Slot Content, F-013 Breadcrumb Trail
-- **Behavior:**
-  - The direct-message links open the SHER Instagram, Facebook, and TikTok profiles in a new tab.
-  - The email address opens the visitor's mail app.
-- **Assets:**
-  - None
-- **Components:**
-  - S-008.1 → C-HeroTitle [headingLevel=1, measure=60ch]
-  - S-008.2 → C-ContactMethods
-
-### S-009 — Shipping & Returns
-- **Outline:** Refer to /docs/content/s-009_shipping-returns.md
-- **Feature:** F-008 Slot Content, F-013 Breadcrumb Trail
-- **Behavior:**
-  - This page and C-Shipping read the same content, so the two never drift.
-- **Assets:**
-  - None
-- **Components:**
-  - S-009.1 → C-HeroTitle [headingLevel=1]
-  - S-009.2 → C-ContentProse
-  - S-009.3 → C-ContentProse
-  - S-009.4 → C-ContentProse
-  - S-009.5 → C-ContentProse
-
-### S-010 — Privacy Policy
-- **Outline:** Refer to /docs/content/s-010_privacy-policy.md
-- **Feature:** F-008 Slot Content, F-013 Breadcrumb Trail
-- **Behavior:**
-  - None
-- **Assets:**
-  - None
-- **Components:**
-  - S-010.1 → C-HeroTitle [headingLevel=1]
-  - S-010.2 → C-ContentProse
-  - S-010.3 → C-ContentProse
-  - S-010.4 → C-ContentProse
-  - S-010.5 → C-ContentProse
-  - S-010.6 → C-ContentProse
-  - S-010.7 → C-ContentProse
-
-### S-011 — Terms of Service
-- **Outline:** Refer to /docs/content/s-011_terms-of-service.md
-- **Feature:** F-008 Slot Content, F-013 Breadcrumb Trail
-- **Behavior:**
-  - None
-- **Assets:**
-  - None
-- **Components:**
-  - S-011.1 → C-HeroTitle [headingLevel=1]
-  - S-011.2 → C-ContentProse
-  - S-011.3 → C-ContentProse
-  - S-011.4 → C-ContentProse
-  - S-011.5 → C-ContentProse
-  - S-011.6 → C-ContentProse
-
-## 6. Layout Components
-
-### C-Transparent — Transparent Header
-- **Component:** Refer to /components/C-Transparent.tsx
-- **Feature:** F-005 Cart Management, F-008 Slot Content
-- **Behavior:**
-  - Home only. It sits over the hero, stays see-through, and scrolls away with the page.
-  - C-Sticky takes over once the hero's bottom edge scrolls past the top.
-  - The item count shows how many items are in the cart. It is hidden when the cart is empty.
-
-### C-Sticky — Sticky Header
-- **Component:** Refer to /components/C-Sticky.tsx
-- **Feature:** F-005 Cart Management, F-008 Slot Content
-- **Behavior:**
-  - Sticks to the top of every screen and holds its own height. Below 1024px it stays put once it is there. From 1024px it hides on a downward scroll and returns on an upward one.
-  - On Home it takes over once the hero's bottom edge scrolls past the top. Below 1024px it then stays. From 1024px it hides and returns with the scroll, as on every other page.
-  - The item count shows how many items are in the cart. It is hidden when the cart is empty.
-
-### C-Menu — Menu Drawer
-- **Component:** Refer to /components/C-Menu.tsx
-- **Feature:** None
-- **Behavior:**
-  - Opens from the hamburger icon in the header. Picking a link closes the drawer and goes to the page.
-  - Closes on the close control or a tap outside the drawer.
-  - Login/Account leaves the store for Shopify hosted customer accounts.
-
-### C-Cart — Cart Drawer
-- **Component:** Refer to /components/C-Cart.tsx
-- **Feature:** F-005 Cart Management, F-006 Checkout
-- **Behavior:**
-  - Opens from the header cart icon, and after an add to cart.
-  - Closes on the close control or a tap outside the drawer.
-  - Changing an item's quantity or removing it updates the cart and the subtotal.
-  - Checkout opens Shopify's hosted checkout, which settles through the third-party gateway set up in Shopify.
-  - Shows an empty state when the cart holds nothing.
-
-### C-Footer — Footer
-- **Component:** Refer to /components/C-Footer.tsx
-- **Feature:** None
-- **Behavior:**
-  - Shows on every screen.
-  - The social icons open the SHER profiles in a new tab.
-  - The copyright line shows the current year.
-
-### C-Details — Details Drawer
-- **Component:** Refer to /components/C-Details.tsx
-- **Feature:** None
-- **Behavior:**
-  - Opens from the Details link on the product page.
-  - Closes on the close control or a tap outside the drawer.
-  - Shows the product name and its description, read from D-001 Product.
-  - Shows the type attribute below the description, under the label "Type", read from D-001 Product.
-
-### C-Sizing — Size Chart Drawer
-- **Component:** Refer to /components/C-Sizing.tsx
-- **Feature:** F-007 Size Chart
-- **Behavior:**
-  - Opens from the size chart link on the product page.
-  - Closes on the close control or a tap outside the drawer.
-  - Shows only the measurements a product defines. One it leaves out, say Hip on a corset top, is left out of the table.
-  - The inch values come from D-005 Product Data. The cm table is worked out from them.
-
-### C-Shipping — Shipping & Returns Drawer
-- **Component:** Refer to /components/C-Shipping.tsx
-- **Feature:** None
-- **Behavior:**
-  - Opens from the shipping link on the product page.
-  - Closes on the close control or a tap outside the drawer.
-  - Shows the same content as S-009 Shipping & Returns, read from the same source.
-
-## 7. Navigation
+## 5. Navigation
 
 ```
 Header — every screen (C-Transparent over the Home hero, then C-Sticky once the hero scrolls out of view; C-Sticky everywhere else)
@@ -377,10 +129,10 @@ Menu Drawer (C-Menu)
       └── TikTok → external URL
 
 Home tiles — S-001
- ├── Shop Corset Tops → S-003 (/corset-tops)
- ├── Shop Matching Sets → S-004 (/matching-sets)
- ├── Shop Cocktail Dresses → S-005 (/cocktail-dresses)
- ├── Shop Beachwear → S-012 (/beachwear)
+ ├── Corset Tops → S-003 (/corset-tops)
+ ├── Matching Sets → S-004 (/matching-sets)
+ ├── Cocktail Dresses → S-005 (/cocktail-dresses)
+ ├── Beachwear → S-012 (/beachwear)
  ├── Featured product → S-006 (/products/{product-slug})
  └── Shop the Full Collection button → S-002 (/shop)
 
@@ -419,40 +171,7 @@ Footer (C-Footer) — every screen
       └── Terms of Service → S-011 (/terms-of-service)
 ```
 
-## 8. Build Steps
-
-### Phase 1 — Foundation
-| Step | What to Build | References |
-|---|---|---|
-| B-001 | Set up the project and the deploy pipeline: Next.js 15 with TypeScript strict and Tailwind, the env vars, the design tokens and theme, the brand fonts through `next/font`, and Vercel. Keep it shippable from day one. | Platform, Extra Details |
-| B-002 | Build the Shopify data layer: one `shopifyFetch()` wrapper, the product and collection queries, and the cart Server Actions. Front-load this integration so the unknowns surface early. | D-001, D-002, D-003 |
-| B-003 | Build the global chrome and the navigation: C-Transparent, C-Sticky with the hero takeover, C-Menu, C-Footer, and the announcement bar. | C-Transparent, C-Sticky, C-Menu, C-Footer, Navigation, /docs/knowledge-sher.md |
-
-### Phase 2 — Browse
-| Step | What to Build | References |
-|---|---|---|
-| B-004 | Build the product grid and the five listing pages, with the attribute filter, the view toggle, and the FAQ accordion. | S-002, S-003, S-004, S-005, S-012, F-001, F-002, F-003, D-002, D-005 |
-
-### Phase 3 — Product Detail
-| Step | What to Build | References |
-|---|---|---|
-| B-005 | Build the Product Detail page: media gallery with the video, size choice, sold-out and preorder states, and the related grid. | S-006, F-001, F-010, F-011, D-001 |
-| B-006 | Build the two product drawers: the size chart and shipping and returns. | C-Sizing, C-Shipping, F-007, D-005, S-009 |
-
-### Phase 4 — Cart & Checkout
-| Step | What to Build | References |
-|---|---|---|
-| B-007 | Build the cart drawer, add to cart, Buy Now, the empty state, and the handoff to Shopify checkout. | C-Cart, F-004, F-005, F-006, D-003 |
-
-### Phase 5 — Content & Launch
-| Step | What to Build | References |
-|---|---|---|
-| B-008 | Build the Home page: hero carousel, category tiles, and featured products from the slot files with the shop-all button below. | S-001, F-008, F-012, D-004, D-006 |
-| B-009 | Build About, Contact, and the three policy pages as one static-content set. | S-007, S-008, S-009, S-010, S-011, /docs/knowledge-sher.md |
-| B-010 | Add the SEO layer: per-page metadata, canonical URLs, Product and BreadcrumbList structured data, the sitemap, and robots. | F-009, all screens, Planning TSV `seo_role` |
-| B-011 | Run the launch gate: hit the performance target, meet the accessibility bar, and run full QA. | Extra Details |
-
-## 9. Extra Details
+## 6. Extra Details
 
 ### Connectivity
 The store needs the network to reach the Shopify Storefront API for products, collections, and the cart, and to open Shopify hosted checkout. Without it, product data, the cart, and checkout do not work. The content and policy pages render from repo content, and Home renders from repo config, so they hold up better.
