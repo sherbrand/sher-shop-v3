@@ -105,7 +105,7 @@
 
 ## 5. Screens
 
-Every screen, with its outline and components, is in the SCREENS tab of the Living Memory (link in CLAUDE.md).
+Every screen, with its outline and components, is in the SCREENS tab of the Living Memory (link in CLAUDE.md). The full list of components is in DESIGN.md, under Components.
 
 ## 6. Navigation
 
