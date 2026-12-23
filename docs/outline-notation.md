@@ -1,6 +1,6 @@
 # Outline Notation
 
-The grammar for writing a page or component outline. Markers set the structure, slots hold the content, elements name the UI pieces, and `{ }` marks what a source fills in. The same notation works in the Planning TSV and in a Content MD; where the two differ, the rule says so.
+The grammar for writing a page or component outline. Markers set the structure, slots hold the content, elements name the UI pieces, and `{ }` marks what a source fills in. The same notation works in SCREENS and in a Content MD; where the two differ, the rule says so.
 
 ## Markers
 
@@ -10,8 +10,9 @@ A marker is a symbol that carries meaning, not content.
 
 | Symbol | Meaning |
 |---|---|
+| `•` | a new section |
 | `/` | stack, small gap |
-| `//` | stack, big gap — between page sections, or between big blocks in a component |
+| `//` | stack, big gap |
 | `+` | row, tight |
 | `\|` | row, big gap |
 
@@ -47,7 +48,7 @@ A slot holds one piece of content.
 | `Btn` | button |
 | `Link` | text link |
 
-**Copy in the Planning TSV.** A text slot carries its copy inline: a literal in quotes, or a `< >` brief.
+**Copy in SCREENS.** A text slot carries its copy inline: a literal in quotes, or a `< >` brief.
 
 **Copy in a Content MD.** The slot shows its role name only, and its copy sits in a bullet beneath the line. `< >` stays in the line; it marks a target, a data-fed source, or a build-note, never copy.
 
@@ -61,7 +62,7 @@ A slot holds one piece of content.
 | `Image Link` | an image that links; the `< >` brief is its target |
 | `Video` | a video asset |
 
-**Brief/Alt in the Planning TSV.** An asset slot may carry a `< >` brief or alt for the asset, or skip it.
+**Brief/Alt in SCREENS.** An asset slot may carry a `< >` brief or alt for the asset, or skip it.
 
 **Brief/Alt in a Content MD.** The brief or alt sits in a bullet beneath the line.
 
@@ -111,9 +112,9 @@ Two image cards side by side (`|`). Each `[ ]` holds what sits on the image: the
 
 An image beside a stack of text. Each `Paragraph` carries a `< >` brief saying what to write. The row uses `|` and the stack uses `/`, two different operators, so the stack is grouped in `( )`. The row itself needs none, since it runs one operator.
 
-`Line Items <image, name, options, qty stepper, price, remove> // Subtotal // "Btn: Checkout"`
+`• Line Items <image, name, options, qty stepper, price, remove> • Subtotal • "Btn: Checkout"`
 
-A cart drawer — a component outline. `//` sets a big break between each block. `"Btn: Checkout"` is a quoted literal, so it renders as-is, while `Line Items <…>` has an unquoted brief in `< >`, describing what to build. `Subtotal` needs no brief; its name says it all.
+A cart drawer — a component outline. `•` starts each section. `"Btn: Checkout"` is a quoted literal, so it renders as-is, while `Line Items <…>` has an unquoted brief in `< >`, describing what to build. `Subtotal` needs no brief; its name says it all.
 
 `("H2: You May Also Like" / Subtitle <see the full category> / "Btn: Back to {Category}" <to /{category}>) | Product Grid <3 random products>`
 

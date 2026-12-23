@@ -4,7 +4,7 @@ description: "Shop the {product name} by SHER. Built on real corsetry, with ever
 url: /products/{product-slug}
 ---
 
-`S-006.1: Media Gallery <thumbnail strip + main image; fixed order: video then images> | (Breadcrumb <{Category} (to /{category}) › product; Shop › product where the product has no category> / Title <product name> / Price / Size Selector <available sizes> / Btn.1 / Btn.2 / (Link.1 <opens C-Details> + Link.2 <opens C-Sizing> + Link.3 <opens C-Shipping>))`
+`• S-006.1: Media Gallery <thumbnail strip + main image; fixed order: video then images> | (Breadcrumb <{Category} (to /{category}) › product; Shop › product where the product has no category> / Title <product name> / Price / Size Selector <available sizes> / Btn.1 / Btn.2 / (Link.1 <opens C-Details> + Link.2 <opens C-Sizing> + Link.3 <opens C-Shipping>))`
 - Title: {Silk Lace Corset Top}
 - Btn.1: Add to Cart
 - Btn.2: Buy Now
@@ -12,6 +12,6 @@ url: /products/{product-slug}
 - Link.2: Sizing
 - Link.3: Shipping & Returns
 
-`S-006.2: Divider // (H2 / Subtitle) // Product Grid <4 products from this and other categories, in a swipe rail>`
+`• S-006.2: Divider // (H2 / Subtitle) // Product Grid <4 products from this and other categories, in a swipe rail>`
 - H2: You May Also Like
 - Subtitle: Browse popular pieces from this and other categories.

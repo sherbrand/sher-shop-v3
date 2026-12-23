@@ -48,12 +48,12 @@
 - `Heading`: When building a page, set each section heading's level from its Content MD section — the notation marks H1–H4, and the level sets the HTML tag only, not the style.
 - `Element`: Ask whether to update the design spec when introducing a new design system element: a color, typography level, spacing token, rounded value, or reusable component.
 - `Icons`: See the design spec for icon library and defaults. Do not write custom SVGs unless explicitly requested.
-- `Tokens`: `/app/tokens.css` is ported whole from the Claude Design export. Never hand-edit it, and never define a token anywhere else. Load it before the Tailwind entry, and keep `/app/base.css` inside `@layer base` so utilities still win.
+- `Tokens`: Never define a token outside `/app/tokens.css`. Load it before the Tailwind entry, and keep `/app/base.css` inside `@layer base` so utilities still win.
 - `Fonts`: Load the brand fonts with `next/font/google` in `app/layout.tsx`, and bind them to `--font-display` and `--font-body`. Never `@import` a webfont in CSS.
 
 ### Writing
 
-- `Copy`: Take user-facing text from the Content MDs and the FinalPRD. Do not write new copy in the repo. Ask when a label is missing.
+- `Copy`: Look for user-facing text in the Content MDs, the PRD, and SCREENS first. If it isn't there, write it yourself.
 
 ## Stack: Next.js + Shopify Headless
 
@@ -222,10 +222,18 @@ Each file or folder and the job it owns.
 | assets/ | `/public/assets/` | Every asset the site serves |
 | data/ | `/data/` | Every TSV the build reads |
 | content/ | `/docs/content/` | The final page content |
-| FinalPRD | `/docs/prdfinal-shershop-v<n>.md` | The build spec for one version, filled in |
+| PRD | `/docs/prd-shershop.md` | The living build spec |
 | Outline Notation | `/docs/outline-notation.md` | The layout grammar |
 
-### Conflict Rules
+### Living Memory
 
-- FinalPRD is the authority for US, F, and D IDs, in its Active Items list.
+[AI AGENT LIVING MEMORY](https://docs.google.com/spreadsheets/d/1xl26pWIrNwx2Q7t774GYbI3n-_ftjsf6hf-Ei2_kyIE/edit) is a Google Sheet. These are the tabs in use. Any other tab is an experiment.
+
+| Tab | Owns |
+|------|------|
+| PHOTOSHOOT | The photoshoot runs |
+| CAROUSEL | The carousel slides |
+| DEV | Every change to the site, planned and done |
+| SCREENS | Every screen and component |
+| D-xxx | The data the site reads. One tab for each D-xxx ID |
 
