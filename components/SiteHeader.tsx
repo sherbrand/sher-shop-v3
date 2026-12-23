@@ -37,13 +37,15 @@ export function SiteHeader({
   const [stickyOn, setStickyOn] = useState<boolean | null>(null);
 
   useEffect(() => {
-    // A page with no hero has nothing to hand off from, so the header is simply on.
-    const hero = document.querySelector("[data-hero]");
-    if (!hero) {
-      setStickyOn(true);
-      return;
-    }
     const check = (): void => {
+      /* Looked up on every check: this header stays mounted while the pages under it
+         change, so a hero found once may belong to a page that is gone. */
+      const hero = document.querySelector("[data-hero]");
+      // A page with no hero has nothing to hand off from, so the header is simply on.
+      if (!hero) {
+        setStickyOn(true);
+        return;
+      }
       // Measured against the hero's real bottom edge, not a viewport fraction, so
       // the handoff lands at the same point on every screen size.
       const rect = hero.getBoundingClientRect();
@@ -55,11 +57,11 @@ export function SiteHeader({
       setStickyOn(rect.bottom <= 0);
     };
     check();
-    /* Fires the moment the hero gets its real box, so a stylesheet that arrives after
-       the markup corrects itself. Without it the first wrong answer would stand until
-       the reader happened to scroll or resize. */
+    /* The body changes height when a new page comes in, and when a late stylesheet gives
+       the hero its real box. Without this the first wrong answer would stand until the
+       reader happened to scroll or resize. */
     const observer = new ResizeObserver(check);
-    observer.observe(hero);
+    observer.observe(document.body);
     window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", check);
     return () => {
