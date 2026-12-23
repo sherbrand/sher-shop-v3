@@ -60,7 +60,7 @@ export default function RootLayout({
   children: ReactNode;
 }): ReactElement {
   // Shopify hosted customer accounts live on the store domain (server-only env);
-  // the header opens this as an external link (C-Menu Login/Account, §7).
+  // the header opens this as an external link (C-Menu Login/Account, in the PRD's Navigation section).
   const storeDomain = process.env.SHOPIFY_STORE_DOMAIN;
   const accountHref = storeDomain ? `https://${storeDomain}/account` : "/account";
 

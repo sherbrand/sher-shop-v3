@@ -1,4 +1,4 @@
-> **This is the living build spec. The Active Items list shows everything in effect now. Screens, components, and page outlines live in the SCREENS tab of the Living Memory; build steps and changes live in its DEV tab; styling lives in the design system file; brand voice lives in the brand doc.**
+> **This is the living build spec. Everything in it is in effect now. Build steps and changes live in the DEV tab of the Living Memory; styling lives in the design system file; brand voice lives in the brand doc.**
 
 ---
 
@@ -103,7 +103,11 @@
 | D-005 | Product Data | `/data/d-005_product-data.tsv` | Per-product data that is not in Shopify. One row per product, keyed by slug. Columns: which media the grid card shows (`thumb`), which it moves to on hover (`hover`), and the inch measurements as one column per size (`bust_S`, `bust_M`, …). `thumb` and `hover` are positions in the product's media, counted from 1 the way the Shopify admin counts them, with the video counted. A blank `hover` takes the first media that is not the card's own. A measurement can be a single number, a range like `30-31`, `FS` for free size, or two numbers like `9 / 14` where a set has a separate top and bottom length. A product fills only the measurements it uses and leaves the rest blank. Centimeters are worked out from the inch values. |
 | D-006 | Slot Values | `/data/d-006_slot-values.tsv` | Every value the site needs that is not an image and does not come from Shopify. One row per value. Columns: `page`, `slot`, `value`. `slot` is the key and the only column the code reads; `page` is the screen or surface the value appears on, like `/shop` or `Footer`, and is a label for filtering. |
 
-## 5. Navigation
+## 5. Screens
+
+Every screen, with its outline and components, is in the SCREENS tab of the Living Memory (link in CLAUDE.md). The full list of components is in DESIGN.md, under Components.
+
+## 6. Navigation
 
 ```
 Header — every screen (C-Transparent over the Home hero, then C-Sticky once the hero scrolls out of view; C-Sticky everywhere else)
@@ -171,7 +175,7 @@ Footer (C-Footer) — every screen
       └── Terms of Service → S-011 (/terms-of-service)
 ```
 
-## 6. Extra Details
+## 7. Extra Details
 
 ### Connectivity
 The store needs the network to reach the Shopify Storefront API for products, collections, and the cart, and to open Shopify hosted checkout. Without it, product data, the cart, and checkout do not work. The content and policy pages render from repo content, and Home renders from repo config, so they hold up better.
@@ -205,59 +209,3 @@ Every screen scores 90 or higher on Lighthouse for performance, accessibility, b
 - `SHOPIFY_STOREFRONT_ACCESS_TOKEN` (server-side only)
 - `SHOPIFY_API_VERSION`
 - `NEXT_PUBLIC_SITE_URL`
-
-### Active Items
-
-| ID | Name | Status |
-|---|---|---|
-| US-001 | Home page with featured pieces and categories | Active |
-| US-002 | Browse every product in one place | Active |
-| US-003 | Browse one category on its own | Active |
-| US-004 | Filter a category by its key attribute | Active |
-| US-005 | See a product's photos, price, and sizes | Active |
-| US-006 | Add a product to the cart | Active |
-| US-007 | Check the cart and change amounts | Active |
-| US-008 | Check out securely | Active |
-| US-009 | Clear empty-cart state | Active |
-| US-010 | Size chart in cm or inches | Active |
-| US-011 | Ask about a sold-out piece | Active |
-| F-001 | Product Grid | Active |
-| F-002 | Attribute Filter | Active |
-| F-003 | Grid View Toggle | Active |
-| F-004 | Add to Cart | Active |
-| F-005 | Cart Management | Active |
-| F-006 | Checkout | Active |
-| F-007 | Size Chart | Active |
-| F-008 | Slot Content | Active |
-| F-009 | Structured Data | Active |
-| F-010 | Product Media Gallery | Active |
-| F-011 | Size and Stock | Active |
-| F-012 | Featured Products | Active |
-| F-013 | Breadcrumb Trail | Active |
-| D-001 | Product | Active |
-| D-002 | Collection | Active |
-| D-003 | Cart | Active |
-| D-004 | Media Slots | Active |
-| D-005 | Product Data | Active |
-| D-006 | Slot Values | Active |
-| C-Transparent | Transparent Header | Active |
-| C-Sticky | Sticky Header | Active |
-| C-Menu | Menu Drawer | Active |
-| C-Cart | Cart Drawer | Active |
-| C-Footer | Footer | Active |
-| C-Details | Details Drawer | Active |
-| C-Sizing | Size Chart Drawer | Active |
-| C-Shipping | Shipping & Returns Drawer | Active |
-| C-HeroCarousel | Hero Carousel | Active |
-| C-HeroTitle | Hero Title | Active |
-| C-CategoryGrid | Category Grid | Active |
-| C-ProductGrid | Product Grid | Active |
-| C-ShopTitle | Shop Title | Active |
-| C-ShopEditorial | Shop Editorial | Active |
-| C-ShopFaq | Shop FAQ | Active |
-| C-ProductPanel | Product Panel | Active |
-| C-RelatedProducts | Related Products | Active |
-| C-ProductCarousel | Product Carousel | Active |
-| C-EditorialSplit | Editorial Split | Active |
-| C-ContactMethods | Contact Methods | Active |
-| C-ContentProse | Content Prose | Active |
