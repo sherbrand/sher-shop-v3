@@ -144,9 +144,9 @@ export function Sizing({
         aria-label="Size chart"
         className={[
           "@container absolute bottom-0 right-0 top-0 flex w-[min(94vw,460px)] flex-col",
-          "bg-[var(--surface-page)] shadow-[var(--shadow-drawer)]",
-          "transition-transform duration-[var(--dur-med)] ease-[var(--ease-out)]",
-          open ? "translate-x-0" : "translate-x-full",
+          "bg-[var(--surface-page)]",
+          "transition-[translate,box-shadow] duration-[var(--dur-med)] ease-[var(--ease-out)]",
+          open ? "translate-x-0 shadow-[var(--shadow-drawer)]" : "translate-x-full shadow-none",
           className,
         ].join(" ")}
       >

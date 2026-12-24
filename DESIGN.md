@@ -307,7 +307,7 @@ Motion is quick and clean — 160ms/240ms/360ms durations on an ease-out curve (
 
 ## Elevation & Depth
 
-Depth is tonal and restrained — separation comes from color and hairline borders, not heavy shadow. Cards are flat: a surface fill or a hairline `borderDefault`, small radius, no drop shadow. Shadow is reserved for lifted overlays only: drawers use `-8px 0 40px rgba(51,50,49,0.12)`, raised surfaces `0 4px 24px rgba(51,50,49,0.08)`, and a hairline ring where a 1px outline reads better than a border. Behind every open drawer, the page sits under `scrim` with a 5px blur (`--scrim-blur`).
+Depth is tonal and restrained — separation comes from color and hairline borders, not heavy shadow. Cards are flat: a surface fill or a hairline `borderDefault`, small radius, no drop shadow. Shadow is reserved for lifted overlays only: open drawers use `-8px 0 40px rgba(51,50,49,0.12)`, raised surfaces `0 4px 24px rgba(51,50,49,0.08)`, and a hairline ring where a 1px outline reads better than a border. Behind every open drawer, the page sits under `scrim` with a 5px blur (`--scrim-blur`).
 
 ## Shapes
 
