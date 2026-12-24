@@ -16,6 +16,7 @@ import { IconButton } from "@/components/IconButton";
 import { Icon } from "@/components/Icon";
 import { MediaGallery } from "@/components/MediaGallery";
 import type { MediaItem } from "@/components/MediaGallery";
+import { PHOTO_DISC } from "@/lib/photo-disc";
 
 /* C-ProductPanel — the product page's main band. Two layouts:
 
@@ -201,9 +202,8 @@ const THUMBS_UPRIGHT = [
    any width and a mouse never sees the rule. The touch insets are tighter, since a phone
    has no room to spare. */
 const ARROW = [
-  "hidden absolute top-1/2 -translate-y-1/2 z-[2] place-items-center",
-  "h-[var(--hc-arrow-size)] w-[var(--hc-arrow-size)]",
-  "rounded-[var(--radius-pill)] bg-[var(--veil-light)] text-[var(--sher-dark)] opacity-0",
+  PHOTO_DISC,
+  "hidden absolute top-1/2 -translate-y-1/2 z-[2] opacity-0",
   "motion-safe:transition-[opacity,background] motion-safe:duration-[var(--dur-med)] motion-safe:ease-[var(--ease-out)]",
   "[@media(hover:hover)_and_(pointer:fine)]:@min-[768px]:grid",
   "[@media(hover:hover)_and_(pointer:fine)]:@min-[768px]:hover:bg-[var(--sher-white)]",
