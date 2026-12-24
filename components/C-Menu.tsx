@@ -243,9 +243,9 @@ export function Menu({
         aria-label="Main menu"
         className={[
           "@container absolute bottom-0 left-0 top-0 flex w-[min(88vw,380px)] flex-col",
-          "overflow-y-auto bg-[var(--surface-page)] p-[var(--space-5)] shadow-[var(--shadow-drawer)]",
-          "transition-transform duration-[var(--dur-med)] ease-[var(--ease-out)]",
-          open ? "translate-x-0" : "-translate-x-full",
+          "overflow-y-auto bg-[var(--surface-page)] p-[var(--space-5)]",
+          "transition-[translate,box-shadow] duration-[var(--dur-med)] ease-[var(--ease-out)]",
+          open ? "translate-x-0 shadow-[var(--shadow-drawer)]" : "-translate-x-full shadow-none",
           className,
         ].join(" ")}
       >
