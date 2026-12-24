@@ -193,6 +193,14 @@
   --dot-wide:     26px;  /* the active dot, stretched to a pill */
   --dot-bar-h:    2px;   /* the bars indicator's hairline height */
   --hc-arrow-size: 48px; /* hero carousel arrow disc */
+  /* C-Lightbox. px, like the other control sizes above. */
+  --lb-thumb-sm:  50px;  /* thumbnail width, mobile */
+  --lb-thumb-lg:  72px;  /* thumbnail width, tablet and desktop */
+  --lb-gap-sm:    10px;  /* between thumbnails, mobile */
+  --lb-gap-lg:    12px;  /* between thumbnails, tablet and desktop */
+  --lb-pad:       16px;  /* photo to thumbnails, and thumbnails to the screen's edge */
+  --lb-side:      40px;  /* photo to thumbnails on desktop, side by side */
+  --lb-top:       64px;  /* clear space for the X above the photo */
   --badge-sm:     30px;  /* play badge disc over a thumbnail */
   /* Optical hedge: half the difference between the 44px control and its ~26px glyph.
      Pulls header glyphs out to the page gutter. Derived, so not a 4px rung. */

@@ -20,7 +20,7 @@ export function Overlay({ open, onClick }: OverlayProps): ReactElement {
       onClick={onClick}
       className={[
         "absolute inset-0 bg-[var(--scrim)] backdrop-blur-[var(--overlay-blur)]",
-        "transition-[opacity,visibility] duration-[var(--dur-med)] ease-[var(--ease-out)]",
+        "starting:opacity-0 transition-[opacity,visibility] duration-[var(--dur-med)] ease-[var(--ease-out)]",
         open ? "visible opacity-100" : "invisible opacity-0",
       ].join(" ")}
     />

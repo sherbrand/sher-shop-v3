@@ -75,6 +75,7 @@
 
 ### F-010 — Product Media Gallery
 - **What it does:** Shows the product's shots, the video first, then the images in the order Shopify gives them. The shots run as a swipe carousel, one per view, with a thumbnail strip below it on mobile and tablet, and beside it on desktop. The video's thumbnail carries a play icon, and picking any thumbnail moves the carousel to that shot. The video cell shows a still from the clip straight away. The file waits until the browser goes idle, then plays muted, looped, and inline.
+- **Lightbox:** Clicking or tapping a photo opens it large in C-Lightbox, over the page. It holds the photos only, not the video, and shows every thumbnail without scrolling: one row or column for 5 photos or fewer, two for 6 to 12. On a mouse, the arrows, a scroll, or a thumbnail change the photo. A click zooms in, moving the mouse looks around, and another click zooms out. On a touch screen, a swipe or a thumbnail changes the photo, and a pinch or a double-tap zooms. The X, Escape, or a tap outside the photo closes it.
 - **When it appears:** At the top of the Product Detail page (S-006).
 - **If something goes wrong:** If the video fails to load, its cell keeps showing the still.
 
@@ -147,6 +148,7 @@ Shop button pills — S-002
  └── Beachwear → S-012 (/beachwear)
 
 Product Detail — in page (S-006)
+ ├── Gallery photo → opens C-Lightbox
  ├── Details link → opens C-Details
  ├── Sizing link → opens C-Sizing
  ├── Shipping link → opens C-Shipping
@@ -185,7 +187,7 @@ The store needs the network to reach the Shopify Storefront API for products, co
 - **Server:** none of its own. The cart lives in Shopify, and the content lives in the repo.
 
 ### Accessibility
-Every screen meets WCAG 2.2 AA: keyboard access, visible focus, alt text on images, heading order that follows the H1, H2, H3 outline, and focus handling in the drawers and the accordion. Reduced motion is respected by the hero carousel and the product video.
+Every screen meets WCAG 2.2 AA: keyboard access, visible focus, alt text on images, heading order that follows the H1, H2, H3 outline, and focus handling in the drawers, the lightbox, and the accordion. Reduced motion is respected by the hero carousel, the product video, and the lightbox.
 
 ### Performance
 Every screen scores 90 or higher on Lighthouse for performance, accessibility, best practices, and SEO, measured on mobile.

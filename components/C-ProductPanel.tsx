@@ -13,6 +13,7 @@ import { QuantityStepper } from "@/components/QuantityStepper";
 import { SizeSelector } from "@/components/SizeSelector";
 import type { SizeOption } from "@/components/SizeSelector";
 import { PhotoButton } from "@/components/PhotoButton";
+import { Lightbox } from "@/components/C-Lightbox";
 import { MediaGallery } from "@/components/MediaGallery";
 import type { MediaItem } from "@/components/MediaGallery";
 
@@ -282,7 +283,6 @@ interface RailDragHandlers {
 interface DragState {
   x: number;
   left: number;
-  moved: boolean;
   lastX: number;
   lastT: number;
   prevX: number;
@@ -295,7 +295,8 @@ function useRailDrag(
   ref: RefObject<HTMLDivElement | null>,
   paged: boolean,
 ): RailDragHandlers {
-  const state = useRef<{ on: DragState | null }>({ on: null });
+  // `dragged` outlives the drag: the click it must swallow only fires after the release.
+  const state = useRef<{ on: DragState | null; dragged: boolean }>({ on: null, dragged: false });
 
   return useMemo(() => {
     const release = (commit: boolean): void => {
@@ -322,12 +323,12 @@ function useRailDrag(
     return {
       onPointerDown: (e: PointerEvent<HTMLDivElement>): void => {
         const el = ref.current;
+        state.current.dragged = false;
         if (!el || e.pointerType === "touch" || el.scrollWidth <= el.clientWidth) return;
         const now = performance.now();
         state.current.on = {
           x: e.clientX,
           left: el.scrollLeft,
-          moved: false,
           lastX: e.clientX,
           lastT: now,
           prevX: e.clientX,
@@ -340,7 +341,7 @@ function useRailDrag(
         const d = state.current.on;
         if (!el || !d) return;
         const dx = e.clientX - d.x;
-        if (Math.abs(dx) > DRAG_SLOP) d.moved = true;
+        if (Math.abs(dx) > DRAG_SLOP) state.current.dragged = true;
         d.prevX = d.lastX;
         d.prevT = d.lastT;
         d.lastX = e.clientX;
@@ -350,7 +351,8 @@ function useRailDrag(
       onPointerUp: (): void => release(true),
       onPointerLeave: (): void => release(false),
       onClickCapture: (e: MouseEvent<HTMLDivElement>): void => {
-        if (state.current.on?.moved) e.stopPropagation();
+        // detail 0 is the keyboard, which never drags.
+        if (state.current.dragged && e.detail > 0) e.stopPropagation();
       },
     };
   }, [ref, paged]);
@@ -396,6 +398,9 @@ function StackedGallery({
   const [xfade, setXfade] = useState<number | null>(null);
   const [lit, setLit] = useState(false);
   const xfadeRef = useRef<HTMLDivElement>(null);
+  // the photo the lightbox opens on, or null while it is closed
+  const [zoomAt, setZoomAt] = useState<number | null>(null);
+  const photos = media.filter((item) => item.type !== "video" && item.src);
   const fade = transition === "fade";
 
   const onScroll = (): void => {
@@ -468,7 +473,18 @@ function StackedGallery({
         <div ref={railRef} onScroll={onScroll} className={RAIL[gallery]} {...railDrag}>
           {media.map((item, i) => (
             <div key={i} className={SHOT}>
-              {item.node}
+              {/* Built on the server, so it needs a wrapper to sit beside a sibling. */}
+              <>{item.node}</>
+              {photos.includes(item) && (
+                <button
+                  type="button"
+                  aria-label={`Open photo ${photos.indexOf(item) + 1}`}
+                  // Only the shot in view takes a Tab stop.
+                  tabIndex={shot === i ? 0 : -1}
+                  onClick={() => setZoomAt(photos.indexOf(item))}
+                  className="cursor-pointer border-none bg-transparent p-0 focus-visible:-outline-offset-4 [[data-drag='1']_&]:cursor-grabbing"
+                />
+              )}
             </div>
           ))}
         </div>
@@ -540,6 +556,8 @@ function StackedGallery({
           ))}
         </div>
       )}
+
+      <Lightbox photos={photos} openAt={zoomAt} onClose={() => setZoomAt(null)} />
     </div>
   );
 }
