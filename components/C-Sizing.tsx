@@ -5,6 +5,7 @@ import { Heading } from "@/components/Heading";
 import type { HeadingLevel } from "@/components/Heading";
 import { IconButton } from "@/components/IconButton";
 import { Icon } from "@/components/Icon";
+import { Overlay } from "@/components/Overlay";
 
 /* C-Sizing — the size-chart drawer. Inches are the source: the product data
    carries inch values as text, because a measurement is not always a number. It
@@ -134,12 +135,7 @@ export function Sizing({
       inert={!open}
       className={`fixed inset-0 z-[var(--z-drawer)] ${open ? "pointer-events-auto" : "pointer-events-none"}`}
     >
-      <div
-        onClick={onClose}
-        className={`absolute inset-0 bg-[var(--scrim)] transition-opacity duration-[var(--dur-med)] ease-[var(--ease-out)] ${
-          open ? "opacity-100" : "opacity-0"
-        }`}
-      />
+      <Overlay open={open} onClick={onClose} />
       <aside
         aria-label="Size chart"
         className={[

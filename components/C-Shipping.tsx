@@ -5,6 +5,7 @@ import { Heading } from "@/components/Heading";
 import type { HeadingLevel } from "@/components/Heading";
 import { IconButton } from "@/components/IconButton";
 import { Icon } from "@/components/Icon";
+import { Overlay } from "@/components/Overlay";
 
 /* C-Shipping — the shipping & returns drawer, opened from the product page. Shows
    the same content as the /shipping-returns page. Slides from the right. Pass your
@@ -62,12 +63,7 @@ export function Shipping({
       inert={!open}
       className={`fixed inset-0 z-[var(--z-drawer)] ${open ? "pointer-events-auto" : "pointer-events-none"}`}
     >
-      <div
-        onClick={onClose}
-        className={`absolute inset-0 bg-[var(--scrim)] transition-opacity duration-[var(--dur-med)] ease-[var(--ease-out)] ${
-          open ? "opacity-100" : "opacity-0"
-        }`}
-      />
+      <Overlay open={open} onClick={onClose} />
       <aside
         aria-label="Shipping and returns"
         className={[

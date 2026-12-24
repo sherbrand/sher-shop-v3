@@ -46,6 +46,7 @@
 
   /* Translucent overlays */
   --scrim:          rgba(107,99,91,0.55); /* drawer / modal backdrop — accentHover, warm */
+  --overlay-blur:   5px; /* @kind other */ /* blur of the page behind the scrim */
   /* Veils sit ON imagery, so they carry their own contrast: a badge or label drawn
      on a veil needs no scrim over the whole image. */
   --veil-light:     rgba(250,249,246,0.90); /* light disc/chip on a photo */

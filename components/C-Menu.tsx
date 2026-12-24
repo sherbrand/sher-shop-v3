@@ -4,6 +4,7 @@ import type { MouseEvent, ReactElement } from "react";
 import { useState } from "react";
 import { IconButton } from "@/components/IconButton";
 import { Icon } from "@/components/Icon";
+import { Overlay } from "@/components/Overlay";
 import type { IconName } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 
@@ -233,12 +234,7 @@ export function Menu({
         open ? "pointer-events-auto" : "pointer-events-none"
       }`}
     >
-      <div
-        onClick={onClose}
-        className={`absolute inset-0 bg-[var(--scrim)] transition-opacity duration-[var(--dur-med)] ease-[var(--ease-out)] ${
-          open ? "opacity-100" : "opacity-0"
-        }`}
-      />
+      <Overlay open={open} onClick={onClose} />
       <nav
         aria-label="Main menu"
         className={[

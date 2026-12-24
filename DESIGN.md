@@ -126,6 +126,7 @@ spacing:
   dotWide: 26px
   dotBarH: 2px
   hcArrowSize: 48px
+  overlayBlur: 5px
   badgeSm: 30px
   logoWSm: 82px
   logoWMd: 96px
@@ -187,6 +188,8 @@ components:
     backgroundColor: "{colors.surfaceInverse}"
     textColor: "{colors.textOnInverse}"
     height: 2rem
+  Overlay:
+    backgroundColor: "{colors.scrim}"
   Transparent:
     textColor: "{colors.white}"
     height: 4.5rem
@@ -301,7 +304,7 @@ Note on rem: `tokens/base.css` sets the root to `81.25%`, a percentage so a read
 
 Spacing follows a generous editorial rhythm — `spacing.1` (0.25rem) through `spacing.10` (8rem), rendering 3.25px to 104px at the 81.25% root. Lay groups out with flex/grid + `gap` on this scale.
 
-Chrome behavior: a sticky header on every screen; a transparent, non-sticky header over the Home hero that hands off to the sticky header once the hero's bottom edge scrolls past. Overlays (menu, cart, size chart, shipping) are edge-anchored drawers.
+Chrome behavior: a sticky header on every screen; a transparent, non-sticky header over the Home hero that hands off to the sticky header once the hero's bottom edge scrolls past. Overlays (menu, cart, details, size chart, shipping) are edge-anchored drawers, and the page behind them is tinted with `scrim` and blurred by `spacing.overlayBlur` (5px).
 
 Motion is quick and clean — 160ms/240ms/360ms durations on an ease-out curve (`cubic-bezier(.22,1,.36,1)`). Drawers slide; scrims fade. No bounce, no overshoot. Hover deepens or inverts fills and shifts links to `accentHover`; press is a color shift, never a scale change.
 
@@ -330,6 +333,7 @@ Small radii throughout: `rounded.none` 0, `rounded.sm` 2px (default controls), `
 - **ViewToggle** — F-003 grid density control; segmented, active option on `surfaceInverse`. Props: `value`/`defaultValue`, `options`, `onChange`.
 - **ProductCard** — F-001 grid unit; media (3:4) over a `category` eyebrow + title on the left with the price right-aligned on the same row; `surfaceRaised`, `rounded.sm`. Props: `title`, `price`, `currency`, `compareAt`, `category`, `href`, `src`/`media`, `soldOut`.
 - **MediaGallery**  — thumb strip beside a 3:4 stage; video first, autoplaying muted/looped/inline once loaded, static under `prefers-reduced-motion`. Props: `media`.
+- **Overlay** — the layer between the page and an open drawer; `scrim` with a `spacing.overlayBlur` backdrop blur, fading over 240ms. A tap on it closes the drawer. Props: `open`, `onClick`.
 - **Accordion** — FAQ disclosure rows; hairline rows, rotating chevron, one open at a time by default. Props: `items`, `headingLevel`, `single`, `defaultOpen`.
 - **AnnouncementBar** — `surfaceInverse`/`textOnInverse`, height 2rem. Colours apply through `--announce-bg` / `--announce-fg`, each defaulting to the tone's own value, so a placement can scope a pair the tones do not cover (the bar sets its colours inline, so a page rule cannot otherwise reach them). Props: `tone` ("dark"|"light"|"accent"), `children`.
 
