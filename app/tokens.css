@@ -246,6 +246,7 @@
   --shadow-hairline:0 0 0 1px var(--border-default);
   --shadow-drawer:  -8px 0 40px rgba(51,50,49,0.12);
   --shadow-raised:  0 4px 24px rgba(51,50,49,0.08);
+  --shadow-disc:    0 1px 6px rgba(51,50,49,0.18); /* round controls on a photo */
 
   /* HeroTitle measures — the band tightens both on narrow widths (see
      tokens/components.css); declared here so they are first-class tokens. */
