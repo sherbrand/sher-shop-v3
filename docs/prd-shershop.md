@@ -25,6 +25,7 @@
 | US-009 | As a customer, when my cart is empty, I want a clear empty state so I know to keep shopping. |
 | US-010 | As a customer, I want the size chart in cm or inches so I can measure before I buy. |
 | US-011 | As a customer, I want a way to ask about a piece that is sold out so I can still order it. |
+| US-012 | As a customer, I want to see a product's photos large and zoom in so I can check the details before I buy. |
 
 ## 3. Features
 
@@ -74,9 +75,9 @@
 - **If something goes wrong:** If a field is missing, skip that field and still render the page.
 
 ### F-010 — Product Media Gallery
-- **What it does:** Shows the product's shots, the video first, then the images in the order Shopify gives them. The shots run as a swipe carousel, one per view, with a thumbnail strip below it on mobile and tablet, and beside it on desktop. The video's thumbnail carries a play icon, and picking any thumbnail moves the carousel to that shot. The video cell shows a still from the clip straight away. The file waits until the browser goes idle, then plays muted, looped, and inline.
+- **What it does:** Shows the product's shots, the video first, then the images in the order Shopify gives them. The shots run as a swipe carousel, one per view, with a thumbnail strip below it on mobile and tablet, and beside it on desktop. The video's thumbnail carries a play icon, and picking any thumbnail moves the carousel to that shot. Picking a photo opens it in the lightbox (C-Lightbox), which holds the photos without the video. With a mouse, the arrows, a scroll, or a thumbnail changes the photo, and a click zooms in and out. On a touch screen, a swipe or a thumbnail changes the photo, and a pinch zooms. The video cell shows a still from the clip straight away. The file waits until the browser goes idle, then plays muted, looped, and inline.
 - **When it appears:** At the top of the Product Detail page (S-006).
-- **If something goes wrong:** If the video fails to load, its cell keeps showing the still.
+- **If something goes wrong:** If the video fails to load, its cell keeps showing the still. If the sharper photo for zooming fails to load, the first one stays.
 
 ### F-011 — Size and Stock
 - **What it does:** Lists the product's sizes and lets the customer pick one. Sold-out sizes still show but cannot be picked. When every size is sold out, the Add to Cart and Buy Now buttons swap to a Preorder link to S-008 Contact.
@@ -147,6 +148,7 @@ Shop button pills — S-002
  └── Beachwear → S-012 (/beachwear)
 
 Product Detail — in page (S-006)
+ ├── Photo → opens C-Lightbox
  ├── Details link → opens C-Details
  ├── Sizing link → opens C-Sizing
  ├── Shipping link → opens C-Shipping
