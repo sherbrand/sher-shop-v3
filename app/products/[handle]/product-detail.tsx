@@ -6,6 +6,7 @@ import { ProductPanel } from "@/components/C-ProductPanel";
 import type { Crumb } from "@/components/Breadcrumb";
 import type { SizeOption } from "@/components/SizeSelector";
 import type { MediaItem } from "@/components/MediaGallery";
+import { Lightbox } from "@/components/C-Lightbox";
 import { Details } from "@/components/C-Details";
 import { Sizing } from "@/components/C-Sizing";
 import type { SizeChart } from "@/components/C-Sizing";
@@ -15,8 +16,8 @@ import { useCart } from "@/components/CartProvider";
 /* Route-private client glue for the product panel (B-005) + cart wiring (B-007)
    + the size-chart / shipping drawers (B-006). Holds the selected size and
    quantity, resolves the size to a variant id, and drives Add to Cart / Buy Now
-   through the cart context. Also owns the two drawer open states. It renders
-   only design components (C-ProductPanel, C-Sizing, C-Shipping). */
+   through the cart context. Also owns which photo the lightbox opened on, and the
+   drawer open states. It renders only design components. */
 
 export type VariantOption = { id: string; size: string; available: boolean };
 
@@ -46,6 +47,8 @@ export function ProductDetail(props: ProductDetailProps): ReactElement {
   const [size, setSize] = useState<string | null>(firstInStock);
   const [quantity, setQuantity] = useState(1);
   const [pending, setPending] = useState(false);
+  // The photo the lightbox opened on, or null while it is closed.
+  const [photo, setPhoto] = useState<MediaItem | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [sizeChartOpen, setSizeChartOpen] = useState(false);
   const [shippingOpen, setShippingOpen] = useState(false);
@@ -81,6 +84,7 @@ export function ProductDetail(props: ProductDetailProps): ReactElement {
         currency={props.currency}
         description={props.description}
         media={props.media}
+        onPhoto={setPhoto}
         sizes={props.sizes}
         size={size}
         onSize={setSize}
@@ -93,6 +97,15 @@ export function ProductDetail(props: ProductDetailProps): ReactElement {
         onShipping={() => setShippingOpen(true)}
         preorderHref={props.preorderHref}
       />
+
+      {photo && (
+        <Lightbox
+          photos={props.media.filter((item) => item.type !== "video")}
+          start={photo}
+          productName={props.name}
+          onClose={() => setPhoto(null)}
+        />
+      )}
 
       {/* The type attribute is a titled section in the drawer, not an eyebrow in
           the buy column, so the buy column stays price, size, then the buttons. */}

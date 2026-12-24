@@ -60,6 +60,9 @@ export interface ProductPanelProps {
   onQuantity?: (n: number) => void;
   /** Gallery media — video first, then images. */
   media?: MediaItem[];
+  /** Opens C-Lightbox on the photo that was picked. Stacked layout only. The video
+   *  is not a photo, so it never calls this. */
+  onPhoto?: (photo: MediaItem) => void;
   onAddToCart?: () => void;
   onBuyNow?: () => void;
   /** Opens C-Details. When set, the description is NOT printed inline — the drawer is
@@ -288,7 +291,6 @@ interface RailDragHandlers {
 interface DragState {
   x: number;
   left: number;
-  moved: boolean;
   lastX: number;
   lastT: number;
   prevX: number;
@@ -302,6 +304,8 @@ function useRailDrag(
   paged: boolean,
 ): RailDragHandlers {
   const state = useRef<{ on: DragState | null }>({ on: null });
+  // Kept past release: the click a drag must suppress only fires after pointerup.
+  const dragged = useRef(false);
 
   return useMemo(() => {
     const release = (commit: boolean): void => {
@@ -328,12 +332,12 @@ function useRailDrag(
     return {
       onPointerDown: (e: PointerEvent<HTMLDivElement>): void => {
         const el = ref.current;
+        dragged.current = false;
         if (!el || e.pointerType === "touch" || el.scrollWidth <= el.clientWidth) return;
         const now = performance.now();
         state.current.on = {
           x: e.clientX,
           left: el.scrollLeft,
-          moved: false,
           lastX: e.clientX,
           lastT: now,
           prevX: e.clientX,
@@ -346,7 +350,7 @@ function useRailDrag(
         const d = state.current.on;
         if (!el || !d) return;
         const dx = e.clientX - d.x;
-        if (Math.abs(dx) > DRAG_SLOP) d.moved = true;
+        if (Math.abs(dx) > DRAG_SLOP) dragged.current = true;
         d.prevX = d.lastX;
         d.prevT = d.lastT;
         d.lastX = e.clientX;
@@ -356,7 +360,8 @@ function useRailDrag(
       onPointerUp: (): void => release(true),
       onPointerLeave: (): void => release(false),
       onClickCapture: (e: MouseEvent<HTMLDivElement>): void => {
-        if (state.current.on?.moved) e.stopPropagation();
+        // A click with no detail came from the keyboard, not from the drag.
+        if (dragged.current && e.detail > 0) e.stopPropagation();
       },
     };
   }, [ref, paged]);
@@ -380,11 +385,13 @@ function PlayBadge(): ReactElement {
 
 function StackedGallery({
   media,
+  onPhoto,
   indicator,
   transition,
   gallery,
 }: {
   media: MediaItem[];
+  onPhoto?: (photo: MediaItem) => void;
   indicator: "dots" | "thumbs";
   transition: "slide" | "fade";
   gallery: "column" | "carousel";
@@ -474,7 +481,19 @@ function StackedGallery({
         <div ref={railRef} onScroll={onScroll} className={RAIL[gallery]} {...railDrag}>
           {media.map((item, i) => (
             <div key={i} className={SHOT}>
-              {item.node}
+              {onPhoto && item.type !== "video" ? (
+                // Named by the photo's own alt text.
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => onPhoto(item)}
+                  className="cursor-pointer border-0 bg-transparent p-0 in-data-[drag=1]:cursor-grabbing focus-visible:-outline-offset-2"
+                >
+                  {item.node}
+                </button>
+              ) : (
+                item.node
+              )}
             </div>
           ))}
         </div>
@@ -567,6 +586,7 @@ export function ProductPanel({
   quantity,
   onQuantity,
   media = [],
+  onPhoto,
   onAddToCart,
   onBuyNow,
   onDetails,
@@ -649,6 +669,7 @@ export function ProductPanel({
         <div className="grid grid-cols-1 items-start gap-0 @min-[768px]:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
           <StackedGallery
             media={media}
+            onPhoto={onPhoto}
             indicator={indicator}
             transition={transition}
             gallery={gallery}
