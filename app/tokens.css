@@ -241,11 +241,13 @@
      component-scope custom property. */
   --editorial-gap: 1.5rem; /* @kind spacing */
 
-  /* Depth — restrained; used only for lifted overlays (drawers, dropdowns) */
+  /* Depth — restrained; used only for lifted overlays (drawers, dropdowns)
+     and controls on a photo */
   --shadow-none:    none;
   --shadow-hairline:0 0 0 1px var(--border-default);
   --shadow-drawer:  -8px 0 40px rgba(51,50,49,0.12);
   --shadow-raised:  0 4px 24px rgba(51,50,49,0.08);
+  --shadow-photo-button: 0 1px 6px rgba(51,50,49,0.18); /* round control on a photo */
 
   /* HeroTitle measures — the band tightens both on narrow widths (see
      tokens/components.css); declared here so they are first-class tokens. */

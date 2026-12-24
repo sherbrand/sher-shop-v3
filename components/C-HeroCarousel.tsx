@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent, ReactElement } from "react";
-import { IconButton } from "@/components/IconButton";
-import { Icon } from "@/components/Icon";
+import { PhotoButton } from "@/components/PhotoButton";
 
 /* C-HeroCarousel — the Home hero band (F-008), on a NATIVE SCROLL-SNAP RAIL.
 
@@ -85,9 +84,7 @@ const XFADE = [
   "motion-reduce:duration-[1ms]",
 ].join(" ");
 
-/* Arrow disc. The LOOK is declared once, unconditionally, so nothing restates it: only
-   `display` and `opacity` are conditional, since what turns the affordance on differs by
-   input, not how it looks.
+/* When the arrows show. Their look is PhotoButton's.
    The gate is POINTER CAPABILITY, not a width. A hover-revealed control means nothing
    without a hover-capable pointer, so a phone or a touch tablet never shows one however
    wide its band, and a desktop always does. The 768px container query is a second floor,
@@ -98,12 +95,8 @@ const XFADE = [
    focus a KEYBOARD puts there, so tabbing reveals them and clicking does not pin them.
    Left/right insets are set per arrow at the call site. */
 const ARROW = [
-  "hidden absolute top-1/2 -translate-y-1/2 place-items-center",
-  "h-[var(--hc-arrow-size)] w-[var(--hc-arrow-size)]",
-  "rounded-[var(--radius-pill)] bg-[var(--veil-light)] text-[var(--sher-dark)] opacity-0",
-  "motion-safe:transition-[opacity,background] motion-safe:duration-[var(--dur-med)] motion-safe:ease-[var(--ease-out)]",
+  "hidden top-1/2 -translate-y-1/2 opacity-0",
   "[@media(hover:hover)_and_(pointer:fine)]:@min-[768px]:grid",
-  "[@media(hover:hover)_and_(pointer:fine)]:@min-[768px]:hover:bg-[var(--sher-white)]",
   "[@media(hover:hover)_and_(pointer:fine)]:@min-[768px]:group-hover/hero:opacity-100",
   "[@media(hover:hover)_and_(pointer:fine)]:@min-[768px]:group-has-[:focus-visible]/hero:opacity-100",
 ].join(" ");
@@ -565,16 +558,18 @@ export function HeroCarousel({
 
       {pages > 1 && (
         <>
-          <div className={`${ARROW} left-[var(--space-6)]`}>
-            <IconButton label="Previous banners" onClick={() => stepPage(-1)}>
-              <Icon name="chevron-left" size={26} />
-            </IconButton>
-          </div>
-          <div className={`${ARROW} right-[var(--space-6)]`}>
-            <IconButton label="Next banners" onClick={() => stepPage(1)}>
-              <Icon name="chevron-right" size={26} />
-            </IconButton>
-          </div>
+          <PhotoButton
+            label="Previous banners"
+            icon="chevron-left"
+            onClick={() => stepPage(-1)}
+            className={`${ARROW} left-[var(--space-6)]`}
+          />
+          <PhotoButton
+            label="Next banners"
+            icon="chevron-right"
+            onClick={() => stepPage(1)}
+            className={`${ARROW} right-[var(--space-6)]`}
+          />
 
           <div
             className={[

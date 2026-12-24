@@ -12,8 +12,7 @@ import { Price } from "@/components/Price";
 import { QuantityStepper } from "@/components/QuantityStepper";
 import { SizeSelector } from "@/components/SizeSelector";
 import type { SizeOption } from "@/components/SizeSelector";
-import { IconButton } from "@/components/IconButton";
-import { Icon } from "@/components/Icon";
+import { PhotoButton } from "@/components/PhotoButton";
 import { MediaGallery } from "@/components/MediaGallery";
 import type { MediaItem } from "@/components/MediaGallery";
 
@@ -190,10 +189,9 @@ const THUMBS_UPRIGHT = [
   "@min-[1024px]:[&>button]:h-auto @min-[1024px]:[&>button]:aspect-auto",
 ].join(" ");
 
-/* The SAME affordance as C-HeroCarousel's: a light disc with a dark glyph. The LOOK is
-   declared once, unconditionally, so the hover reveal and the touch reveal share it
-   rather than restating it. Only `display` and `opacity` are conditional. Clamped at the
-   ends, where the hero wraps — a product's shots are a finite set, not a loop.
+/* When the arrows show. Their look is PhotoButton's, the same as C-HeroCarousel's.
+   Clamped at the ends, where the hero wraps — a product's shots are a finite set, not a
+   loop.
    The mouse gate is POINTER CAPABILITY, not a width, with a 768px container floor.
    On touch there is no hover to reveal on, so the arrows appear while a finger is on the
    gallery and fade out when it lifts: asked for, not permanent furniture over the
@@ -201,12 +199,8 @@ const THUMBS_UPRIGHT = [
    any width and a mouse never sees the rule. The touch insets are tighter, since a phone
    has no room to spare. */
 const ARROW = [
-  "hidden absolute top-1/2 -translate-y-1/2 z-[2] place-items-center",
-  "h-[var(--hc-arrow-size)] w-[var(--hc-arrow-size)]",
-  "rounded-[var(--radius-pill)] bg-[var(--veil-light)] text-[var(--sher-dark)] opacity-0",
-  "motion-safe:transition-[opacity,background] motion-safe:duration-[var(--dur-med)] motion-safe:ease-[var(--ease-out)]",
+  "hidden top-1/2 -translate-y-1/2 z-[2] opacity-0",
   "[@media(hover:hover)_and_(pointer:fine)]:@min-[768px]:grid",
-  "[@media(hover:hover)_and_(pointer:fine)]:@min-[768px]:hover:bg-[var(--sher-white)]",
   "[@media(hover:hover)_and_(pointer:fine)]:@min-[768px]:group-hover/shots:opacity-100",
   "[@media(hover:hover)_and_(pointer:fine)]:@min-[768px]:group-has-[:focus-visible]/shots:opacity-100",
   /* --dur-slow on touch, where the desktop hover uses --dur-med: a cue tied to a gesture
@@ -494,19 +488,18 @@ function StackedGallery({
 
         {media.length > 1 && (
           <>
-            <div className={`${ARROW} left-[var(--space-3)] @min-[1024px]:left-[var(--space-6)]`}>
-              <IconButton label="Previous shot" onClick={() => goTo(Math.max(0, shot - 1))}>
-                <Icon name="chevron-left" size={26} />
-              </IconButton>
-            </div>
-            <div className={`${ARROW} right-[var(--space-3)] @min-[1024px]:right-[var(--space-6)]`}>
-              <IconButton
-                label="Next shot"
-                onClick={() => goTo(Math.min(media.length - 1, shot + 1))}
-              >
-                <Icon name="chevron-right" size={26} />
-              </IconButton>
-            </div>
+            <PhotoButton
+              label="Previous shot"
+              icon="chevron-left"
+              onClick={() => goTo(Math.max(0, shot - 1))}
+              className={`${ARROW} left-[var(--space-3)] @min-[1024px]:left-[var(--space-6)]`}
+            />
+            <PhotoButton
+              label="Next shot"
+              icon="chevron-right"
+              onClick={() => goTo(Math.min(media.length - 1, shot + 1))}
+              className={`${ARROW} right-[var(--space-3)] @min-[1024px]:right-[var(--space-6)]`}
+            />
           </>
         )}
       </div>

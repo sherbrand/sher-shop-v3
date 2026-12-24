@@ -188,6 +188,11 @@ components:
     backgroundColor: "{colors.surfaceInverse}"
     textColor: "{colors.textOnInverse}"
     height: 2rem
+  PhotoButton:
+    backgroundColor: "{colors.veilLight}"
+    textColor: "{colors.textStrong}"
+    rounded: "{rounded.pill}"
+    size: "{spacing.hcArrowSize}"
   Overlay:
     backgroundColor: "{colors.scrim}"
   Transparent:
@@ -310,7 +315,7 @@ Motion is quick and clean — 160ms/240ms/360ms durations on an ease-out curve (
 
 ## Elevation & Depth
 
-Depth is tonal and restrained — separation comes from color and hairline borders, not heavy shadow. Cards are flat: a surface fill or a hairline `borderDefault`, small radius, no drop shadow. Shadow is reserved for lifted overlays only: drawers use `-8px 0 40px rgba(51,50,49,0.12)`, raised surfaces `0 4px 24px rgba(51,50,49,0.08)`, and a hairline ring where a 1px outline reads better than a border.
+Depth is tonal and restrained — separation comes from color and hairline borders, not heavy shadow. Cards are flat: a surface fill or a hairline `borderDefault`, small radius, no drop shadow. Shadow is reserved for lifted overlays only: drawers use `-8px 0 40px rgba(51,50,49,0.12)`, raised surfaces `0 4px 24px rgba(51,50,49,0.08)`, and a hairline ring where a 1px outline reads better than a border. A round control on a photo takes `0 1px 6px rgba(51,50,49,0.18)`, so it still shows on a white background.
 
 ## Shapes
 
@@ -333,6 +338,7 @@ Small radii throughout: `rounded.none` 0, `rounded.sm` 2px (default controls), `
 - **ViewToggle** — F-003 grid density control; segmented, active option on `surfaceInverse`. Props: `value`/`defaultValue`, `options`, `onChange`.
 - **ProductCard** — F-001 grid unit; media (3:4) over a `category` eyebrow + title on the left with the price right-aligned on the same row; `surfaceRaised`, `rounded.sm`. Props: `title`, `price`, `currency`, `compareAt`, `category`, `href`, `src`/`media`, `soldOut`.
 - **MediaGallery**  — thumb strip beside a 3:4 stage; video first, autoplaying muted/looped/inline once loaded, static under `prefers-reduced-motion`. Props: `media`.
+- **PhotoButton** — a round control on a photo: a 48px `veilLight` disc with a 26px `textStrong` glyph and a slight shadow, turning `white` on hover. The arrows on C-HeroCarousel and C-ProductPanel use it. Props: `label`, `icon`, `onClick`, `className`.
 - **Overlay** — the layer between the page and an open drawer; `scrim` with a `spacing.overlayBlur` backdrop blur, fading over 240ms. A tap on it closes the drawer. Props: `open`, `onClick`.
 - **Accordion** — FAQ disclosure rows; hairline rows, rotating chevron, one open at a time by default. Props: `items`, `headingLevel`, `single`, `defaultOpen`.
 - **AnnouncementBar** — `surfaceInverse`/`textOnInverse`, height 2rem. Colours apply through `--announce-bg` / `--announce-fg`, each defaulting to the tone's own value, so a placement can scope a pair the tones do not cover (the bar sets its colours inline, so a page rule cannot otherwise reach them). Props: `tone` ("dark"|"light"|"accent"), `children`.
