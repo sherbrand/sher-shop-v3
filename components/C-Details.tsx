@@ -61,7 +61,7 @@ export function Details({
     >
       <div
         onClick={onClose}
-        className={`absolute inset-0 bg-[var(--scrim)] transition-opacity duration-[var(--dur-med)] ease-[var(--ease-out)] ${
+        className={`absolute inset-0 bg-[var(--scrim)] backdrop-blur-[var(--scrim-blur)] transition-opacity duration-[var(--dur-med)] ease-[var(--ease-out)] ${
           open ? "opacity-100" : "opacity-0"
         }`}
       />
